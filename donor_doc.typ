@@ -1,58 +1,63 @@
-#let mission_heading = "Our primary purpose is to secure the future of crypto"
-#let mission_paragraph = "We work with top security researchers, developers, and founders to build and maintain public goods that benefit everyone. Everyday, we fight for the wellbeing of the ecosystem, not for profit but for the ideals that decentralized technology represents."
+#let mission_heading = "Securing the future of crypto"
+#let mission_paragraph = "SEAL is the industry's foremost security organization, trusted by major institutions and protocols alike. Our team of elite researchers and incident responders operates at the frontlines, generating actionable threat intelligence on threat actors, attack vectors, and emerging risks across the digital asset ecosystem."
 #let initiatives = (
   (
+    name: "SEAL Intel",
+    description: "The hub for crypto threat intelligence. Our analysts identify, track, and disseminate intelligence on threat actors, attack campaigns, and emerging risks across the digital asset ecosystem.",
+    image: "logos/intel.svg",
+  ),
+  (
     name: "SEAL 911",
-    description: "The leading incident response team for crypto, trusted by victims when everything's on the line.",
+    description: "The leading crypto incident response team. Real-world engagements with active threats generate first-hand intelligence that feeds directly into our threat data.",
     image: "logos/seal911.svg",
   ),
   (
     name: "Frameworks",
-    description: "An open-source collection of security best practices, curated to help crypto companies enhance their security posture.",
+    description: "Open-source security frameworks built from hard-won operational experience, providing structured threat models and best practices for digital asset security.",
     image: "logos/framework.svg",
   ),
   (
-    name: "SEAL Intel",
-    description: "The hub for crypto threat intelligence, responsible for identifying, analyzing, and disseminating information about new threat actors and trends.",
-    image: "logos/intel.svg",
-  ),
-  (
     name: "Certifications",
-    description: "A common sense certification program for crypto professionals, designed to provide a clear baseline in crypto security.",
+    description: "A certification program for crypto security professionals, ensuring the practitioners generating our intelligence meet a rigorous baseline of expertise.",
     image: "logos/certifications.svg",
   ),
 )
 #let all-tiers-get = (
-  "Cross-promotional opportunities with the leader in crypto security.",
-  "Quarterly roundtables to discuss your organization's security needs.",
-  "Complementary sponsorship placements for darkMode",
+  "Full access to SEAL's OpenCTI threat intelligence platform.",
+  "Quarterly threat briefings tailored to your organization's risk profile.",
+  "Access to SEAL training sessions and threat landscape workshops.",
+  "Direct line to SEAL's analyst team for intelligence inquiries.",
 )
 #let tier-data = (
   (
     name: "Paladin",
-    recommendation: "recommended for market leaders and exchanges",
+    recommendation: "for organizations leading the industry",
     image: "logos/paladin.png",
     perks: (
       "8x Membership to SEAL (Paladin Badge)",
-      "8x SEAL Assembly Invitation",
-      "High Priority Access to SEAL Resources and Support",
+      "8x SEAL Assembly Invitation with exclusive training tracks",
+      "Custom threat reports tailored to your organization's exposure",
+      "Dedicated analyst hours for bespoke intelligence requests",
+      "Tabletop exercises with SEAL's incident response team",
+      "Executive-ready threat landscape briefings",
     ),
     cost: "$1,000,000 per year",
   ),
   (
     name: "Vanguard",
-    recommendation: "recommended for large protocols",
+    recommendation: "for large protocols and institutions",
     image: "logos/vanguard.png",
     perks: (
       "4x Membership to SEAL (Vanguard Badge)",
-      "4x SEAL Assembly Invitation",
-      "Priority Access to SEAL Resources and Support",
+      "4x SEAL Assembly Invitation with hands-on training sessions",
+      "Monthly threat briefings beyond the quarterly baseline",
+      "Tabletop exercises with SEAL's incident response team",
     ),
     cost: "$400,000 per year",
   ),
   (
     name: "Sentinel",
-    recommendation: "recommended for startups and smaller projects",
+    recommendation: "for teams entering the digital asset space",
     image: "logos/sentinel.png",
     perks: (
       "1x Membership to SEAL (Sentinel Badge)",
@@ -148,33 +153,49 @@
 #set align(center + top)
 #rect(
   inset: 0pt,
-  height: 200pt,
+  height: 140pt,
   outset: 0pt,
-  image("hero-blue-bg-2.png", fit: "cover", width: 100%, height: 200pt),
+  image("hero-blue-bg-2.png", fit: "cover", width: 100%, height: 140pt),
   stroke: gradient.linear(rgb(seal-white), rgb(seal-color)),
 )
 #v(0pt, weak: true)
 #rect(
   width: 100%,
   outset: 0pt,
-  inset: 30pt,
-  height: 150pt,
+  inset: (x: 40pt, y: 20pt),
   fill: rgb(seal-white),
   stroke: rgb(seal-white),
   stack(
-    align(left + top, text("ALL TIERS", fill: rgb(seal-color))),
-    v(15pt),
-    align(left + top, stack(spacing: 10pt, ..all-tiers-get.map(perk => text(
-      perk,
+    spacing: 20pt,
+    align(left + top, text(
+      "All members receive",
       fill: rgb(seal-color),
-      size: 18pt,
-    )))),
+      size: 20pt,
+      weight: "medium",
+      tracking: 0.5pt,
+    )),
+    align(left + top, grid(
+      columns: (50%, 50%),
+      row-gutter: 16pt,
+      column-gutter: 20pt,
+      ..all-tiers-get.map(perk => stack(
+        dir: ltr,
+        spacing: 8pt,
+        text("*", fill: rgb(seal-color), size: 16pt, weight: "bold"),
+        text(
+          perk,
+          fill: rgb(seal-color),
+          size: 13pt,
+          weight: "light",
+        ),
+      ))
+    )),
   ),
 )
 #for tier in tier-data {
   rect(
     outset: 0pt,
-    height: 15%,
+    height: 18%,
     width: 90%,
     radius: 5%,
     inset: 10pt,
